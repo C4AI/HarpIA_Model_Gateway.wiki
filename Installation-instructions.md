@@ -67,6 +67,7 @@ HarpIA Model Gateway can run using a local Python installation or a Docker conta
      - In the remaining steps, add `--add-host=ollamaserver:host-gateway` (replacing `ollamaserver` with the chosen name).
        The commands will look like `docker run --add-host=ollamaserver:host-gateway --rm [...]`.
      - Make sure that the communication between the containers is not blocked by firewalls or system settings.
+     - Standalone Ollama blocks external connections by default, preventing the communication with HarpIA Model Gateway's container. Either configure Ollama server to allow external connections [by setting `OLLAMA_HOST` to `0.0.0.0`](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-do-i-configure-ollama-server), or run Ollama from [its Docker image](https://hub.docker.com/r/ollama/ollama).
 
 4. Test an answer provider by sending a single message on a terminal, as in this example (replace `./config/config1.py` with the path to your configuration file, and replace `ECHO` with the name of an answer provider as defined in the configuration file): 
 
